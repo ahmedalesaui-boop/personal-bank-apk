@@ -17,7 +17,7 @@ jobs:
           mkdir www
           cp index.html manifest.json sw.js *.png www/
           npm init -y
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor/app@7
           npx cap init "بنك المعلومات" com.personalbank.app --web-dir www
           npx cap add android
           RES=android/app/src/main/res
@@ -27,6 +27,8 @@ jobs:
               cp icon-192.png $d/$n.png
             done
           done
+          # منع نسخ بيانات التطبيق إلى سحابة جوجل
+          sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
           cd android
           chmod +x gradlew
